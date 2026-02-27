@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MODO — เสื้อผ้าแฟชั่น</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Noto+Sans+Thai:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #fafaf8;
+    --cream: #f2ede6;
+    --gray: #888;
+    --accent: #c8a96e;
+    --border: #e0dbd3;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans Thai', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    font-weight: 300;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.5rem 3rem;
+    background: rgba(250,250,248,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 500;
+    letter-spacing: 0.2em;
+    color: var(--black);
+    text-decoration: none;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex; gap: 2.5rem;
+  }
+
+  nav ul a {
+    text-decoration: none;
+    color: var(--black);
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  nav ul a:hover { color: var(--accent); }
+
+  .nav-right {
+    display: flex; align-items: center; gap: 1.5rem;
+  }
+
+  .cart-btn {
+    background: none; border: none; cursor: pointer;
+    font-size: 0.8rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--black);
+    display: flex; align-items: center; gap: 0.5rem;
+    transition: color 0.2s;
+  }
+
+  .cart-btn:hover { color: var(--accent); }
+
+  .cart-count {
+    background: var(--black);
+    color: var(--white);
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    font-size: 0.7rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* HERO */
+  .hero {
+    margin-top: 80px;
+    height: calc(100vh - 80px);
+    display: grid; grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+  }
+
+  .hero-text {
+    display: flex; flex-direction: column;
+    justify-content: center;
+    padding: 6rem 4rem 4rem 5rem;
+    background: var(--cream);
+  }
+
+  .hero-tag {
+    font-size: 0.7rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-desc {
+    color: var(--gray);
+    line-height: 1.8;
+    max-width: 400px;
+    margin-bottom: 2.5rem;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background: var(--black);
+    color: var(--white);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+    cursor: pointer; border: none;
+    font-family: 'Noto Sans Thai', sans-serif;
+    align-self: flex-start;
+  }
+
+  .btn-primary:hover {
+    background: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .hero-image {
+    background: linear-gradient(135deg, #d4c5b0 0%, #b8a898 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 8rem;
+    color: rgba(255,255,255,0.3);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-image::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 60%, rgba(0,0,0,0.1));
+  }
+
+  /* SECTION */
+  section { padding: 6rem 5rem; }
+
+  .section-header {
+    display: flex; align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 400;
+  }
+
+  .view-all {
+    font-size: 0.75rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--gray);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .view-all:hover { color: var(--accent); }
+
+  /* PRODUCTS */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 2.5rem;
+  }
+
+  .product-card {
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+
+  .product-card:hover { transform: translateY(-4px); }
+
+  .product-img {
+    width: 100%; aspect-ratio: 3/4;
+    background: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-badge {
+    position: absolute; top: 1rem; left: 1rem;
+    background: var(--black); color: var(--white);
+    font-size: 0.65rem; letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+  }
+
+  .product-info { padding: 0 0.2rem; }
+
+  .product-name {
+    font-size: 0.9rem; font-weight: 400;
+    margin-bottom: 0.3rem;
+    letter-spacing: 0.02em;
+  }
+
+  .product-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--black);
+  }
+
+  .product-price span {
+    color: var(--gray);
+    font-size: 0.85rem;
+    text-decoration: line-through;
+    margin-left: 0.5rem;
+    font-family: 'Noto Sans Thai', sans-serif;
+  }
+
+  .add-to-cart {
+    width: 100%; margin-top: 0.8rem;
+    padding: 0.7rem;
+    background: transparent;
+    border: 1px solid var(--border);
+    font-size: 0.75rem; letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Noto Sans Thai', sans-serif;
+  }
+
+  .add-to-cart:hover {
+    background: var(--black);
+    color: var(--white);
+    border-color: var(--black);
+  }
+
+  /* CATEGORIES */
+  .categories { background: var(--cream); }
+
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .cat-item {
+    background: var(--white);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 1px solid transparent;
+  }
+
+  .cat-item:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+  }
+
+  .cat-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+
+  .cat-name {
+    font-size: 0.85rem; letter-spacing: 0.1em;
+    text-transform: uppercase; font-weight: 500;
+  }
+
+  /* CART DRAWER */
+  .cart-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 200;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+  }
+
+  .cart-overlay.open { opacity: 1; pointer-events: all; }
+
+  .cart-drawer {
+    position: fixed; right: 0; top: 0; bottom: 0;
+    width: 420px;
+    background: var(--white);
+    z-index: 201;
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex; flex-direction: column;
+  }
+
+  .cart-drawer.open { transform: translateX(0); }
+
+  .cart-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cart-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+  }
+
+  .close-btn {
+    background: none; border: none; cursor: pointer;
+    font-size: 1.5rem; color: var(--gray);
+    transition: color 0.2s;
+  }
+
+  .close-btn:hover { color: var(--black); }
+
+  .cart-items { flex: 1; overflow-y: auto; padding: 1.5rem 2rem; }
+
+  .cart-empty {
+    text-align: center; color: var(--gray);
+    padding: 3rem 0;
+    font-size: 0.9rem;
+  }
+
+  .cart-item {
+    display: flex; gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cart-item-img {
+    width: 70px; height: 90px;
+    background: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; flex-shrink: 0;
+  }
+
+  .cart-item-info { flex: 1; }
+
+  .cart-item-name { font-size: 0.85rem; margin-bottom: 0.3rem; }
+
+  .cart-item-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; color: var(--accent);
+  }
+
+  .cart-item-qty {
+    display: flex; align-items: center; gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .qty-btn {
+    width: 24px; height: 24px;
+    border: 1px solid var(--border);
+    background: none; cursor: pointer;
+    font-size: 0.9rem; display: flex;
+    align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .qty-btn:hover { background: var(--black); color: var(--white); border-color: var(--black); }
+
+  .remove-btn {
+    background: none; border: none;
+    color: var(--gray); cursor: pointer;
+    font-size: 0.75rem; margin-top: 0.4rem;
+    text-decoration: underline;
+    transition: color 0.2s;
+  }
+
+  .remove-btn:hover { color: red; }
+
+  .cart-footer { padding: 2rem; border-top: 1px solid var(--border); }
+
+  .cart-total {
+    display: flex; justify-content: space-between;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+  }
+
+  .cart-total-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+  }
+
+  /* PAYMENT MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 300;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+  }
+
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+  .modal {
+    background: var(--white);
+    width: 480px; max-width: 95vw;
+    max-height: 90vh;
+    overflow-y: auto;
+    transform: translateY(20px);
+    transition: transform 0.3s;
+  }
+
+  .modal-overlay.open .modal { transform: translateY(0); }
+
+  .modal-header {
+    padding: 2rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .modal-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+  }
+
+  .modal-body { padding: 2rem; }
+
+  .order-summary {
+    background: var(--cream);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .order-row {
+    display: flex; justify-content: space-between;
+    font-size: 0.85rem; margin-bottom: 0.5rem;
+  }
+
+  .order-total-row {
+    display: flex; justify-content: space-between;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    font-weight: 500;
+  }
+
+  .order-total-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+  }
+
+  .payment-section h3 {
+    font-size: 0.8rem; letter-spacing: 0.12em;
+    text-transform: uppercase; margin-bottom: 1rem;
+  }
+
+  .bank-info {
+    background: #f8f8f6;
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .bank-row {
+    display: flex; justify-content: space-between;
+    font-size: 0.85rem; margin-bottom: 0.5rem;
+    align-items: center;
+  }
+
+  .bank-row label { color: var(--gray); }
+
+  .bank-row strong { font-weight: 500; }
+
+  .qr-placeholder {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    border: 2px dashed var(--border);
+    padding: 2rem; margin-bottom: 1.5rem;
+    text-align: center;
+  }
+
+  .qr-code {
+    width: 120px; height: 120px;
+    background: var(--black);
+    margin-bottom: 1rem;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    gap: 2px; padding: 8px;
+  }
+
+  .qr-pixel {
+    background: var(--white);
+    border-radius: 1px;
+  }
+
+  .qr-pixel.dark { background: var(--black) !important; }
+
+  .form-group { margin-bottom: 1.2rem; }
+
+  .form-group label {
+    display: block; font-size: 0.75rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 0.5rem; color: var(--gray);
+  }
+
+  .form-group input {
+    width: 100%; padding: 0.8rem 1rem;
+    border: 1px solid var(--border);
+    background: var(--white);
+    font-family: 'Noto Sans Thai', sans-serif;
+    font-size: 0.85rem; outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-group input:focus { border-color: var(--black); }
+
+  .success-msg {
+    text-align: center; padding: 3rem 2rem;
+    display: none;
+  }
+
+  .success-icon { font-size: 3rem; margin-bottom: 1rem; }
+
+  .success-msg h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; margin-bottom: 0.5rem;
+  }
+
+  .success-msg p { color: var(--gray); font-size: 0.85rem; }
+
+  /* FOOTER */
+  footer {
+    background: var(--black); color: var(--white);
+    padding: 4rem 5rem 2rem;
+  }
+
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem; margin-bottom: 3rem;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; margin-bottom: 1rem;
+    letter-spacing: 0.2em;
+  }
+
+  .footer-desc { color: #888; font-size: 0.85rem; line-height: 1.8; }
+
+  .footer-col h4 {
+    font-size: 0.7rem; letter-spacing: 0.15em;
+    text-transform: uppercase; margin-bottom: 1.2rem;
+    color: #888;
+  }
+
+  .footer-col ul { list-style: none; }
+
+  .footer-col ul li {
+    margin-bottom: 0.7rem;
+    font-size: 0.85rem; color: #aaa;
+    cursor: pointer; transition: color 0.2s;
+  }
+
+  .footer-col ul li:hover { color: var(--accent); }
+
+  .footer-bottom {
+    border-top: 1px solid #222;
+    padding-top: 1.5rem;
+    display: flex; justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem; color: #666;
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 2rem; left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--black); color: var(--white);
+    padding: 0.8rem 2rem;
+    font-size: 0.85rem;
+    z-index: 500;
+    transition: transform 0.3s;
+  }
+
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1.2rem 1.5rem; }
+    nav ul { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-image { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .cat-grid { grid-template-columns: repeat(3, 1fr); gap: 0.8rem; }
+    footer { padding: 3rem 1.5rem 1.5rem; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .cart-drawer { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">MODO</a>
+  <ul>
+    <li><a href="#new">ใหม่ล่าสุด</a></li>
+    <li><a href="#products">สินค้า</a></li>
+    <li><a href="#categories">หมวดหมู่</a></li>
+    <li><a href="#contact">ติดต่อ</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="cart-btn" onclick="openCart()">
+      ตะกร้า
+      <div class="cart-count" id="cartCount">0</div>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-text">
+    <div class="hero-tag">คอลเลกชันใหม่ 2025</div>
+    <h1 class="hero-title">สไตล์ที่<br>เป็นคุณ</h1>
+    <p class="hero-desc">เสื้อผ้าคุณภาพสูง ออกแบบเพื่อทุกโอกาส ด้วยวัสดุที่คัดสรรมาเป็นพิเศษ</p>
+    <button class="btn-primary" onclick="scrollToProducts()">ดูสินค้าทั้งหมด</button>
+  </div>
+  <div class="hero-image">
+    <span style="font-family:'Cormorant Garamond',serif;font-size:6rem;color:rgba(255,255,255,0.4);letter-spacing:0.1em;">MODO</span>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="section-header">
+    <h2 class="section-title">สินค้าแนะนำ</h2>
+    <a href="#" class="view-all">ดูทั้งหมด →</a>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+  <div class="section-header">
+    <h2 class="section-title">หมวดหมู่สินค้า</h2>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-item">
+      <div class="cat-icon">👗</div>
+      <div class="cat-name">ชุดเดรส</div>
+    </div>
+    <div class="cat-item">
+      <div class="cat-icon">👔</div>
+      <div class="cat-name">เสื้อเชิ้ต</div>
+    </div>
+    <div class="cat-item">
+      <div class="cat-icon">👖</div>
+      <div class="cat-name">กางเกง</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">MODO</div>
+      <p class="footer-desc">แฟชั่นที่ออกแบบมาเพื่อความสวยงามและความสะดวกสบาย ในทุกช่วงเวลาของชีวิต</p>
+    </div>
+    <div class="footer-col">
+      <h4>สินค้า</h4>
+      <ul>
+        <li>ใหม่ล่าสุด</li>
+        <li>ลดราคา</li>
+        <li>Best Seller</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>ช่วยเหลือ</h4>
+      <ul>
+        <li>วิธีสั่งซื้อ</li>
+        <li>การจัดส่ง</li>
+        <li>คืนสินค้า</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>ติดต่อ</h4>
+      <ul>
+        <li>LINE: @modo</li>
+        <li>IG: @modostore</li>
+        <li>FB: MODO Store</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 MODO. All rights reserved.</span>
+    <span>ออกแบบด้วย ♥ ในประเทศไทย</span>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <div class="cart-title">ตะกร้าสินค้า</div>
+    <button class="close-btn" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">ยังไม่มีสินค้าในตะกร้า</div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>ยอดรวมทั้งสิ้น</span>
+      <div class="cart-total-price" id="cartTotal">฿0</div>
+    </div>
+    <button class="btn-primary" style="width:100%;justify-content:center;" onclick="openPayment()">ดำเนินการสั่งซื้อ</button>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="modal-overlay" id="paymentModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">ชำระเงิน</div>
+      <button class="close-btn" onclick="closePayment()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody">
+      <div class="order-summary" id="orderSummary"></div>
+
+      <div class="payment-section">
+        <h3>ชำระผ่าน QR Code / โอนเงิน</h3>
+        <div class="qr-placeholder">
+          <div class="qr-code" id="qrCode"></div>
+          <p style="font-size:0.8rem;color:var(--gray);margin-top:0.5rem;">สแกน QR Code เพื่อชำระเงิน</p>
+          <p style="font-size:0.75rem;color:var(--accent);font-weight:500;margin-top:0.3rem;">PromptPay: 0XX-XXX-XXXX</p>
+        </div>
+
+        <div class="bank-info">
+          <div class="bank-row">
+            <label>ธนาคาร</label>
+            <strong>กสิกรไทย (KBank)</strong>
+          </div>
+          <div class="bank-row">
+            <label>ชื่อบัญชี</label>
+            <strong>MODO Store</strong>
+          </div>
+          <div class="bank-row">
+            <label>เลขบัญชี</label>
+            <strong>XXX-X-XXXXX-X</strong>
+          </div>
+        </div>
+
+        <h3 style="margin-bottom:1rem;">ข้อมูลการจัดส่ง</h3>
+        <div class="form-group">
+          <label>ชื่อ-นามสกุล</label>
+          <input type="text" id="nameInput" placeholder="กรอกชื่อ-นามสกุล">
+        </div>
+        <div class="form-group">
+          <label>เบอร์โทรศัพท์</label>
+          <input type="tel" id="phoneInput" placeholder="08X-XXX-XXXX">
+        </div>
+        <div class="form-group">
+          <label>ที่อยู่จัดส่ง</label>
+          <input type="text" id="addressInput" placeholder="บ้านเลขที่ ถนน แขวง/ตำบล เขต/อำเภอ จังหวัด รหัสไปรษณีย์">
+        </div>
+        <button class="btn-primary" style="width:100%;justify-content:center;" onclick="submitOrder()">ยืนยันการสั่งซื้อ</button>
+      </div>
+    </div>
+
+    <div class="success-msg" id="successMsg">
+      <div class="success-icon">✅</div>
+      <h2>สั่งซื้อสำเร็จ!</h2>
+      <p>ขอบคุณที่ซื้อสินค้ากับเรา<br>เราจะติดต่อกลับภายใน 24 ชั่วโมง</p>
+      <button class="btn-primary" style="margin-top:2rem;" onclick="closePayment()">กลับสู่หน้าหลัก</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // Products data
+  const products = [
+    { id: 1, name: 'เดรสลินินทรงตรง', price: 890, oldPrice: 1290, emoji: '👗', badge: 'ใหม่' },
+    { id: 2, name: 'เสื้อเชิ้ตคอตตอนโอเวอร์ไซส์', price: 650, oldPrice: null, emoji: '👕', badge: null },
+    { id: 3, name: 'กางเกงขายาวทรงกระบอก', price: 790, oldPrice: 990, emoji: '👖', badge: 'Sale' },
+    { id: 4, name: 'เสื้อ Crop Top ผ้าลูกไม้', price: 490, oldPrice: null, emoji: '🩱', badge: null },
+    { id: 5, name: 'เดรสมิดิสีครีม', price: 1190, oldPrice: 1590, emoji: '👗', badge: 'Best Seller' },
+    { id: 6, name: 'เสื้อกันหนาว Oversized', price: 850, oldPrice: null, emoji: '🧥', badge: null },
+    { id: 7, name: 'กระโปรงพลีทสีนู้ด', price: 590, oldPrice: 790, emoji: '👘', badge: 'Sale' },
+    { id: 8, name: 'เสื้อยืด Basic Premium', price: 390, oldPrice: null, emoji: '👚', badge: null },
+  ];
+
+  let cart = [];
+
+  // Render products
+  function renderProducts() {
+    const grid = document.getElementById('productsGrid');
+    grid.innerHTML = products.map(p => `
+      <div class="product-card">
+        <div class="product-img">
+          ${p.badge ? `<div class="product-badge">${p.badge}</div>` : ''}
+          ${p.emoji}
+        </div>
+        <div class="product-info">
+          <div class="product-name">${p.name}</div>
+          <div class="product-price">฿${p.price.toLocaleString()}${p.oldPrice ? `<span>฿${p.oldPrice.toLocaleString()}</span>` : ''}</div>
+          <button class="add-to-cart" onclick="addToCart(${p.id})">เพิ่มในตะกร้า</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function addToCart(id) {
+    const product = products.find(p => p.id === id);
+    const existing = cart.find(c => c.id === id);
+    if (existing) {
+      existing.qty++;
+    } else {
+      cart.push({ ...product, qty: 1 });
+    }
+    updateCart();
+    showToast(`เพิ่ม "${product.name}" ลงตะกร้าแล้ว`);
+  }
+
+  function removeFromCart(id) {
+    cart = cart.filter(c => c.id !== id);
+    updateCart();
+  }
+
+  function changeQty(id, delta) {
+    const item = cart.find(c => c.id === id);
+    if (item) {
+      item.qty += delta;
+      if (item.qty <= 0) removeFromCart(id);
+      else updateCart();
+    }
+  }
+
+  function updateCart() {
+    const total = cart.reduce((sum, c) => sum + c.price * c.qty, 0);
+    document.getElementById('cartCount').textContent = cart.reduce((sum, c) => sum + c.qty, 0);
+    document.getElementById('cartTotal').textContent = `฿${total.toLocaleString()}`;
+    renderCartItems();
+  }
+
+  function renderCartItems() {
+    const el = document.getElementById('cartItems');
+    if (cart.length === 0) {
+      el.innerHTML = '<div class="cart-empty">ยังไม่มีสินค้าในตะกร้า</div>';
+      return;
+    }
+    el.innerHTML = cart.map(c => `
+      <div class="cart-item">
+        <div class="cart-item-img">${c.emoji}</div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${c.name}</div>
+          <div class="cart-item-price">฿${c.price.toLocaleString()}</div>
+          <div class="cart-item-qty">
+            <button class="qty-btn" onclick="changeQty(${c.id}, -1)">−</button>
+            <span style="font-size:0.9rem">${c.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${c.id}, 1)">+</button>
+          </div>
+          <button class="remove-btn" onclick="removeFromCart(${c.id})">ลบออก</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function openCart() {
+    document.getElementById('cartOverlay').classList.add('open');
+    document.getElementById('cartDrawer').classList.add('open');
+  }
+
+  function closeCart() {
+    document.getElementById('cartOverlay').classList.remove('open');
+    document.getElementById('cartDrawer').classList.remove('open');
+  }
+
+  function openPayment() {
+    if (cart.length === 0) { showToast('กรุณาเพิ่มสินค้าก่อน'); return; }
+    closeCart();
+    // Render order summary
+    const total = cart.reduce((sum, c) => sum + c.price * c.qty, 0);
+    const shipping = 60;
+    document.getElementById('orderSummary').innerHTML = `
+      ${cart.map(c => `
+        <div class="order-row">
+          <span>${c.name} x${c.qty}</span>
+          <span>฿${(c.price * c.qty).toLocaleString()}</span>
+        </div>
+      `).join('')}
+      <div class="order-row" style="margin-top:0.5rem">
+        <span>ค่าจัดส่ง</span><span>฿${shipping}</span>
+      </div>
+      <div class="order-total-row">
+        <span>ยอดรวม</span>
+        <div class="order-total-price">฿${(total + shipping).toLocaleString()}</div>
+      </div>
+    `;
+    generateQR();
+    document.getElementById('modalBody').style.display = 'block';
+    document.getElementById('successMsg').style.display = 'none';
+    document.getElementById('paymentModal').classList.add('open');
+  }
+
+  function closePayment() {
+    document.getElementById('paymentModal').classList.remove('open');
+  }
+
+  function generateQR() {
+    const qr = document.getElementById('qrCode');
+    qr.innerHTML = '';
+    for (let i = 0; i < 64; i++) {
+      const pixel = document.createElement('div');
+      pixel.className = 'qr-pixel' + (Math.random() > 0.45 ? ' dark' : '');
+      qr.appendChild(pixel);
+    }
+  }
+
+  function submitOrder() {
+    const name = document.getElementById('nameInput').value;
+    const phone = document.getElementById('phoneInput').value;
+    const address = document.getElementById('addressInput').value;
+    if (!name || !phone || !address) {
+      showToast('กรุณากรอกข้อมูลให้ครบถ้วน');
+      return;
+    }
+    document.getElementById('modalBody').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+    cart = [];
+    updateCart();
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  function scrollToProducts() {
+    document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  renderProducts();
+</script>
+</body>
+</html>
