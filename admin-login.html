@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login — MODO</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    :root {
+      --black: #0a0a0a;
+      --white: #fafaf8;
+      --cream: #f2ede6;
+      --gray: #888;
+      --accent: #c8a96e;
+      --border: #e0dbd3;
+    }
+
+    body {
+      font-family: 'Prompt', sans-serif;
+      background: linear-gradient(135deg, #d4c5b0 0%, #b8a898 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--black);
+    }
+
+    .login-container {
+      background: var(--white);
+      padding: 40px;
+      border-radius: 8px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      max-width: 400px;
+      width: 90%;
+    }
+
+    .login-container h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+      text-align: center;
+      color: var(--accent);
+    }
+
+    .login-container p {
+      text-align: center;
+      color: var(--gray);
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+      color: var(--gray);
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus {
+      border-color: var(--accent);
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 12px;
+      background: var(--black);
+      color: var(--white);
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .login-btn:hover {
+      background: var(--accent);
+    }
+
+    .login-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .error {
+      background: #ffebee;
+      color: #f44336;
+      padding: 12px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      text-align: center;
+      display: none;
+    }
+
+    .success {
+      background: #e8f5e9;
+      color: #4CAF50;
+      padding: 12px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .register-link {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 14px;
+      color: var(--gray);
+    }
+
+    .register-link a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .register-link a:hover {
+      text-decoration: underline;
+    }
+
+    .loading {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="login-container">
+  <h1>👔 MODO</h1>
+  <p>Admin Dashboard เข้าสู่ระบบ</p>
+
+  <div id="errorMsg" class="error"></div>
+  <div id="successMsg" class="success" style="display: none;"></div>
+
+  <form id="loginForm" onsubmit="handleLogin(event)">
+    <div class="form-group">
+      <label>อีเมล</label>
+      <input type="email" id="email" placeholder="admin@modostore.com" required>
+    </div>
+
+    <div class="form-group">
+      <label>รหัสผ่าน</label>
+      <input type="password" id="password" placeholder="รหัสผ่าน" required>
+    </div>
+
+    <button type="submit" class="login-btn" id="submitBtn">เข้าสู่ระบบ</button>
+  </form>
+
+  <div class="register-link">
+    ยังไม่มีบัญชี? <a href="admin-register.html">สมัครสมาชิก</a>
+  </div>
+
+  <p style="text-align: center; margin-top: 30px; color: #999; font-size: 12px;">
+    👤 Demo Account:<br>
+    Email: admin@modo.com<br>
+    Password: admin123
+  </p>
+</div>
+
+<script>
+  // Check if already logged in
+  if (localStorage.getItem('adminToken')) {
+    window.location.href = 'admin-dashboard.html';
+  }
+
+  async function handleLogin(event) {
+    event.preventDefault();
+
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    const submitBtn = document.getElementById('submitBtn');
+    const errorMsg = document.getElementById('errorMsg');
+
+    if (!email || !password) {
+      errorMsg.textContent = 'กรุณากรอกข้อมูลให้ครบถ้วน';
+      errorMsg.style.display = 'block';
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'กำลังเข้าสู่ระบบ...';
+
+    try {
+      const response = await fetch('http://localhost:3000/api/auth/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ email, password })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        errorMsg.textContent = data.error || 'เกิดข้อผิดพลาด';
+        errorMsg.style.display = 'block';
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'เข้าสู่ระบบ';
+        return;
+      }
+
+      // Check if user is admin
+      if (data.user.role !== 'admin') {
+        errorMsg.textContent = 'คุณไม่มีสิทธิ์เข้าถึง Admin Panel';
+        errorMsg.style.display = 'block';
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'เข้าสู่ระบบ';
+        return;
+      }
+
+      // Save token and user info
+      localStorage.setItem('adminToken', data.token);
+      localStorage.setItem('adminUser', JSON.stringify(data.user));
+
+      // Redirect to dashboard
+      setTimeout(() => {
+        window.location.href = 'admin-dashboard.html';
+      }, 500);
+
+    } catch (error) {
+      console.error('Error:', error);
+      errorMsg.textContent = 'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์';
+      errorMsg.style.display = 'block';
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'เข้าสู่ระบบ';
+    }
+  }
+</script>
+
+</body>
+</html>
